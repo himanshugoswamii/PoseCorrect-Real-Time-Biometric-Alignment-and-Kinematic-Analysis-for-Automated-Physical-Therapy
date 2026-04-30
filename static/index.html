@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PoseCorrect — Live Dashboard</title>
+    <link rel="stylesheet" href="/assets/dashboard.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="brand">
+          <span class="logo">PoseCorrect</span>
+          <span class="tagline">Real-time biometric alignment</span>
+        </div>
+        <div class="header-actions">
+          <span id="conn-pill" class="pill pill-warn">Connecting…</span>
+          <span class="pill" id="fps-pill">FPS —</span>
+        </div>
+      </header>
+
+      <main class="grid">
+        <section class="panel panel-video">
+          <div class="panel-head">
+            <h2>Live preview</h2>
+            <button type="button" class="btn ghost" id="btn-lowlight">Low-light</button>
+            <button type="button" class="btn ghost" id="btn-euro" title="Toggle One Euro landmark smoothing">Euro smooth</button>
+            <button type="button" class="btn" id="btn-record" title="Save current skeleton as reference for cosine match (R)">
+              Record reference
+            </button>
+          </div>
+          <div class="video-wrap">
+            <img id="live-feed" src="/video" alt="Live pose feed" />
+          </div>
+        </section>
+
+        <section class="panel panel-side">
+          <div class="panel-head">
+            <h2>Session</h2>
+          </div>
+          <div class="mode-grid" id="mode-buttons"></div>
+
+          <div class="metric-block">
+            <label>Match score</label>
+            <div class="bar-track">
+              <div class="bar-fill" id="bar-match"></div>
+            </div>
+            <div class="metric-row">
+              <span id="txt-match">—</span>
+              <span class="muted" id="txt-vis">Vis-weighted: —</span>
+            </div>
+          </div>
+
+          <div class="metric-block">
+            <label>Repetitions</label>
+            <div class="big-num" id="txt-reps">0</div>
+            <div class="muted" id="txt-rep-detail">Phase —</div>
+          </div>
+
+          <div class="metric-block">
+            <label>Status</label>
+            <p class="status" id="txt-status">—</p>
+            <p class="muted small" id="txt-ref-hint">
+              Reference (R): pick Warrior II, Plank, or Cobra — stay fully in frame, then press R or Record.
+            </p>
+            <p class="status record-msg" id="txt-record-msg" hidden></p>
+          </div>
+
+          <div class="panel-head sub">
+            <h2>Joint angles</h2>
+          </div>
+          <div class="table-wrap">
+            <table class="angles" id="angle-table">
+              <thead>
+                <tr>
+                  <th>Joint</th>
+                  <th>°</th>
+                  <th>Grade</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="/assets/dashboard.js"></script>
+  </body>
+</html>
